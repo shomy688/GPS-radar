@@ -2,7 +2,7 @@ name: Napravi APK
 on:
   workflow_dispatch:
   push:
-    paths: ['GPS_Radar_1_1_source.zip']
+    paths: ['GPS_Radar_1_1_source.zip', '.github/workflows/apk.yml']
 permissions:
   contents: read
 jobs:
@@ -15,7 +15,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
       - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
       - uses: gradle/actions/setup-gradle@v4
         with:
